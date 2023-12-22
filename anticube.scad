@@ -2,13 +2,14 @@ $fn = 100;
 
 sphereDia = 60;
 dieSize = sphereDia / 3;
-cageHoleSize = 15;
-cageHoleSpacing = 10;
-cageThickness = 2;
+cageHoleSize = 10;
+cageHoleSpacing = 5;
+cageThickness = 3;
 keyholeSizes = [3, 8, dieSize];
 totalGap = 2.5;
 diceGap = 0.5;
 cageGap = totalGap - 2 * diceGap;
+cageDia = sphereDia + 2 * cageThickness + cageGap;
 
 module upperHalfPlane() {
     cylinder(d = 1000, h = 1000);
@@ -44,7 +45,11 @@ module center() {
 
 module cage() {
     difference() {
-        sphere(d = sphereDia + 2 * cageThickness + cageGap);
+        union() {
+            sphere(d = cageDia);
+            raftSize = 30;
+            cube([raftSize, raftSize, cageDia], center = true);
+        }
         sphere(d = sphereDia + cageGap);
         for (x = [-1, 0, 1], y = [-1, 0, 1], z = [-1, 0, 1]) {
             extension = [abs(x), abs(y), abs(z)];
@@ -59,10 +64,10 @@ module cage() {
 module clipMask() {
     clipHeight = 10;
     clipPinSizes = [2, 5, 3];
-    clipPinAdjustmentDeg = 1.2;
+    clipPinAdjustmentDeg = 4;
     clipSphereDia = sphereDia + cageThickness + cageGap;
     difference() {
-        sphere(d = sphereDia + 2 * cageThickness + cageGap);
+        sphere(d = cageDia);
         sphere(d = clipSphereDia);
         translate([0, 0, clipHeight / 2]) {
             upperHalfPlane();
@@ -86,18 +91,18 @@ module clipMask() {
 }
 
 module halfCage1() {
-    difference() {
-        cage();
-        clipMask();
+    mirror([0, 0, 1]) {
+        difference() {
+            cage();
+            clipMask();
+        }
     }
 }
 
 module halfCage2() {
-    mirror([0, 0, 1]) {
-        intersection() {
-            cage();
-            clipMask();
-        }
+    intersection() {
+        cage();
+        clipMask();
     }
 }
 
