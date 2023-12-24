@@ -4,9 +4,9 @@ sphereDia = 60;
 dieSize = sphereDia / 3;
 cageHoleSize = 10;
 cageHoleSpacing = 5;
-cageThickness = 3;
+cageThickness = 2;
 keyholeSizes = [3, 8, dieSize];
-totalGap = 2.5;
+totalGap = 1.5;
 diceGap = 0.5;
 cageGap = totalGap - 2 * diceGap;
 cageDia = sphereDia + 2 * cageThickness + cageGap;
@@ -63,7 +63,7 @@ module cage() {
 
 module clipMask() {
     clipHeight = 10;
-    clipPinSizes = [2, 5, 3];
+    clipPinSizes = [1, 5, 3];
     clipPinAdjustmentDeg = 4;
     clipSphereDia = sphereDia + cageThickness + cageGap;
     difference() {
@@ -105,5 +105,3 @@ module halfCage2() {
         clipMask();
     }
 }
-
-halfCage2();
